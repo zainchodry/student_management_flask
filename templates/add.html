@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student{% endblock title %}
+
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-5">
+            <form action="" method="post">
+                <div class="form-group mb-3">
+                    <label for="form-label">FirstName</label>
+                    <input type="text" name="firstname" class="form-control" id="firstname">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="form-label">LastName</label>
+                    <input type="text" name="firstname" class="form-control" id="firstname">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="form-label">Email</label>
+                    <input type="text" name="email" class="form-control" id="firstname">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control" id="firstname">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="form-label">Semester</label>
+                    <input type="text" name="semester" class="form-control" id="firstname">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="form-label">Section</label>
+                    <input type="text" name="section" class="form-control" id="firstname">
+                </div>
+                <div class="form-group mb-3">
+                    <label for="department" class="form-label">Select Department</label>
+                    <select id="department" name="department" class="form-select" required>
+                      <option value="" disabled selected>-- Select Department --</option>
+                      {% for i in departments %}
+                        <option value="{{ i.id }}">{{ i.name }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                <div class="form-group mb-3">
+                    <label for="learning_skills" class="form-control">Select Skills</label>
+                    <select id="learning_skills" name="learning_skills" class="form-select"required>
+                        <option value="" disabled selected>-- Select Skills --</option>
+                        {% for i in learning_skills %}
+                            <option value="{{ i.id }}">{{ i.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="buttons">
+                    <button type="submit" class="btn btn-outline-warning">Submit</button>
+                    <a href="{{url_for('main.index')}}" class="btn btn-outline-dark">Back-Home</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>  
+
+
+
+{% endblock content %}

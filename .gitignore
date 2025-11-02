@@ -1,0 +1,77 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+.Python
+
+# Flask specific
+instance/
+*.db
+*.sqlite3
+*.sqlite
+
+# Flask cache or session files
+*.log
+*.pid
+
+# Environment variables
+*.env
+.env
+.env.*
+*.ini
+config.py
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS system files
+.DS_Store
+
+# Linux temporary files
+*~
+.cache/
+
+# PyCharm
+__pycache__/
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Testing / Coverage
+.coverage
+.tox/
+.nox/
+pytest_cache/
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Migrations (optional — keep if you use Flask-Migrate)
+migrations/
+
+# Uploaded files (optional)
+uploads/
+media/
+static/uploads/
+
+# Node (if using frontend build)
+node_modules/
+package-lock.json
+npm-debug.log
+
+# Compiled static assets
+*.min.js
+*.min.css
+/dist/
+/build/

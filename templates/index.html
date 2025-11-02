@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Student Management System{% endblock title %}
+
+
+
+{% block content %}
+<a href="{{url_for('main.view_student')}}" class="btn btn-outline-info">View-Students</a>
+<a href="{{url_for('main.add_student')}}" class="btn btn-outline-warning">Add-Students</a>
+<a href="{{url_for('main.edit_student')}}" class="btn btn-outline-dark">Edit-Students</a>
+<a href="{{url_for('main.delete_student')}}" class="btn btn-outline-danger">Delete-Students</a>
+<a href="{{url_for('main.filter_student')}}" class="btn btn-outline-secondary">Filter-Students</a> 
+
+
+{% endblock content %}
+
