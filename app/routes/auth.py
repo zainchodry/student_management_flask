@@ -17,11 +17,7 @@ auth = Blueprint('auth', __name__)
 def register():
     form = RegisterForm()
     if request.method == 'POST':
-        if form.validate_on_submit():
-            if User.query.filter_by(username = form.username.data).first():
-                flash('Username already exists', 'danger')
-                return redirect(url_for('auth.register'))
-            
+        if form.validate_on_submit():   
             if User.query.filter_by(email = form.email.data).first():
                 flash("Email already exists", 'danger')
                 return redirect(url_for('auth.register'))

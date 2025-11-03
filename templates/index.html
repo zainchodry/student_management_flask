@@ -2,15 +2,91 @@
 
 {% block title %}Student Management System{% endblock title %}
 
-
-
 {% block content %}
-<a href="{{url_for('main.view_student')}}" class="btn btn-outline-info">View-Students</a>
-<a href="{{url_for('main.add_student')}}" class="btn btn-outline-warning">Add-Students</a>
-<a href="{{url_for('main.edit_student')}}" class="btn btn-outline-dark">Edit-Students</a>
-<a href="{{url_for('main.delete_student')}}" class="btn btn-outline-danger">Delete-Students</a>
-<a href="{{url_for('main.filter_student')}}" class="btn btn-outline-secondary">Filter-Students</a> 
+<style>
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        font-family: 'Poppins', sans-serif;
+    }
 
+    .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 90vh;
+        text-align: center;
+    }
 
+    h1 {
+        color: #343a40;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .btn-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .btn {
+        border-radius: 10px;
+        font-weight: 500;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .auth-links {
+        margin-top: 25px;
+        font-size: 15px;
+        color: #6c757d;
+    }
+
+    .auth-links a {
+        color: #ffba08;
+        font-weight: 500;
+        text-decoration: none;
+        margin: 0 8px;
+    }
+
+    .auth-links a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="main-container">
+    <h1>Student Management System</h1>
+
+    {% if current_user.is_authenticated %}
+        <div class="btn-container">
+            <a href="{{ url_for('main.view_student') }}" class="btn btn-outline-info">View Students</a>
+            <a href="{{ url_for('main.add_student') }}" class="btn btn-outline-warning">Add Students</a>
+            <a href="{{ url_for('main.filter_student') }}" class="btn btn-outline-secondary">Filter Students</a>
+
+            {% if current_user.role in ['admin', 'teacher'] %}
+                <a href="{{ url_for('main.add_skills') }}" class="btn btn-outline-warning">Add Skills</a>
+                <a href="{{ url_for('main.add_departments') }}" class="btn btn-outline-dark">Add Departments</a>
+            {% endif %}
+        </div>
+
+        <div class="auth-links">
+            Logged in as <strong>{{ current_user.username }}</strong> |
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+
+    {% else %}
+        <div class="auth-links">
+            You are not logged in.  
+            <a href="{{ url_for('auth.login') }}">Login</a> or 
+            <a href="{{ url_for('auth.register') }}">Register</a>
+        </div>
+    {% endif %}
+</div>
 {% endblock content %}
-

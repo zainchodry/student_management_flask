@@ -3,6 +3,7 @@ from flask_login import login_user, logout_user, login_required, current_user
 from app.forms import RegisterForm, LoginForm
 from app.models import *
 from app.extenshions import db, login_manager
+from sqlalchemy import or_
 
 
 
@@ -10,52 +11,8 @@ main = Blueprint("main", __name__)
 
 
 
-@main.route("/save_data")
-def save_data():
-    # Create departments
-    dept1 = Department(name="Computer Science", location="Nairobi")
-    dept2 = Department(name="Mathematics", location="Nairobi")
-
-    skill1 = LearningSkills(name="Python", description="Learn Python Daily")
-    skill2 = LearningSkills(name="Mathematics", description="Learn Mathematics Daily")
-
-    db.session.add_all([dept1, dept2, skill1, skill2])
-    db.session.commit()  # commit so we can use them below
-
-    student = Student(
-        firstname="John",
-        lastname="Doe",
-        email="razzaqzain003@gmail.com",
-        phone="03470286190",
-        semester=3,
-        section="A",
-        department_id=dept1.id,
-        learning_skills_id=skill1.id,
-        user_id=current_user.id
-    )
-
-    student1 = Student(
-        firstname="Husnain",
-        lastname="Razzaq",
-        email="husnain@gmail.com",
-        phone="03470286190",
-        semester=3,
-        section="A",
-        department_id=dept2.id,
-        learning_skills_id=skill2.id,
-        user_id=current_user.id  # ✅ pass user object
-    )
-
-    # Add students
-    db.session.add_all([student, student1])
-    db.session.commit()
-
-    print("Data were added successfully.")
-    return "✅ Data were added successfully!"
-
-
-
 @main.route("/")
+@login_required
 def index():
     return render_template("index.html")
 
@@ -63,12 +20,14 @@ def index():
 
 
 @main.route('/view_student', methods = ['GET', 'POST'])
+@login_required
 def view_student():
     students = Student.query.all()
-    return render_template("view.html", students)
+    return render_template("view.html", students = students)
 
 
 @main.route("/departments", methods = ["GET", "POST"])
+@login_required
 def add_departments():
     if current_user.role != 'admin':
         flash("Only Admin Can Add Departments", "info")
@@ -91,6 +50,7 @@ def add_departments():
 
 
 @main.route("/skills", methods = ["GET", "POST"])
+@login_required
 def add_skills():
     if current_user.role != 'admin':
         flash("Onlu Admin Can Add Skills", "info")
@@ -111,7 +71,8 @@ def add_skills():
 
 
 
-@main.route("/add_student", methods = ["GET", "POST"])
+@main.route("/add_student", methods=["GET", "POST"])
+@login_required
 def add_student():
     departments = Department.query.all()
     learning_skills = LearningSkills.query.all()
@@ -130,16 +91,12 @@ def add_student():
         if not firstname or not lastname or not email or not phone or not semester or not section or not department_id or not learning_skills_id:
             flash("All fields are required", "danger")
             return redirect(url_for('main.add_student'))
-
-        if User.query.filter_by(id=user_id).first() is None:
-            flash("User not found", "danger")
-            return redirect(url_for('main.add_student'))
         
-        if User.query.filter_by(email = email).first():
+        if Student.query.filter_by(email=email).first():
             flash("Email Already Exists", "danger")
             return redirect(url_for('main.add_student'))
         
-        if User.query.filter_by(phone = phone).first():
+        if Student.query.filter_by(phone=phone).first():
             flash("Phone Already Exists", "danger")
             return redirect(url_for('main.add_student'))
         
@@ -157,6 +114,7 @@ def add_student():
 
         db.session.add(student)
         db.session.commit()
+
         flash("Student Added Successfully", "success")
         return redirect(url_for('main.view_student'))
             
@@ -164,6 +122,7 @@ def add_student():
 
 
 @main.route("/edit_student/<int:id>", methods=["GET", "POST"])
+@login_required
 def edit_student(id):
     student = Student.query.get_or_404(id)
     departments = Department.query.all()
@@ -193,6 +152,7 @@ def edit_student(id):
 
 
 @main.route("/delete_student/<int:id>", methods = ["GET", "POST"])
+@login_required
 def delete_student(id):
     student = Student.query.get_or_404(id)
     try:
@@ -209,7 +169,36 @@ def delete_student(id):
     
 
 
-@main.route("/filter_student", methods = ["GET", "POST"])
+@main.route("/filter_student", methods=["GET", "POST"])
+@login_required
 def filter_student():
+    if request.method == "POST":
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip()
+        phone = request.form.get('phone', '').strip()
+
+        students = Student.query
+
+        if name:
+            students = students.filter(
+                or_(
+                    Student.firstname.ilike(f"%{name}%"),
+                    Student.lastname.ilike(f"%{name}%")
+                )
+            )
+        if email:
+            students = students.filter(Student.email.ilike(f"%{email}%"))
+        if phone:
+            students = students.filter(Student.phone.ilike(f"%{phone}%"))
+
+        students = students.all()  # important!
+
+        return render_template("view.html", students=students)
+
+    return render_template("filter.html")
+
+
+
+
     return render_template("filter.html")
 

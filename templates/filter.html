@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Search Students{% endblock title %}
+
+{% block content %}
+<style>
+  /* === Container Styling === */
+  .search-container {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    padding: 40px;
+    margin-top: 60px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    transition: 0.3s ease;
+  }
+
+  .search-container:hover {
+    box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+  }
+
+  /* === Title === */
+  .search-title {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #0d6efd;
+  }
+
+  /* === Form Inputs === */
+  .form-group label {
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 6px;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    box-shadow: none;
+    padding: 10px 15px;
+    transition: 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+  }
+
+  /* === Buttons === */
+  .buttons {
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  .btn {
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+  }
+
+  .btn-outline-primary:hover {
+    background-color: #0d6efd;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-danger:hover {
+    background-color: #e74c3c;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* === Responsive === */
+  @media (max-width: 768px) {
+    .search-container {
+      padding: 25px;
+    }
+
+    .search-title {
+      font-size: 20px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="search-container">
+    <h3 class="search-title">🔍 Search Students</h3>
+
+    <form action="" method="post">
+      <div class="form-group mb-3">
+        <label for="name">First/Last Name</label>
+        <input type="text" name="name" class="form-control" placeholder="Enter first or last name">
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="email">Email</label>
+        <input type="text" name="email" class="form-control" placeholder="Enter email address">
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="phone">Phone</label>
+        <input type="text" name="phone" class="form-control" placeholder="Enter phone number">
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="btn btn-outline-primary">Filter Student</button>
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-danger">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}
